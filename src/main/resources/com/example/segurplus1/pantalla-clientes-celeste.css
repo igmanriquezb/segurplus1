@@ -1,0 +1,130 @@
+
+
+.root {
+    -fx-background-color: #e0f2fe;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+.titulo-principal {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0c4a6e;
+}
+
+.subtitulo-principal {
+    -fx-font-size: 13px;
+    -fx-text-fill: #0369a1;
+}
+
+.panel-lateral {
+    -fx-background-color: #bae6fd;
+    -fx-border-color: #7dd3fc;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 14;
+}
+
+.panel-resumen {
+    -fx-background-color: #e0f2fe;
+    -fx-border-color: #38bdf8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10;
+}
+
+.lbl-indicador {
+    -fx-text-fill: #082f49;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.table-view {
+    -fx-background-color: #f0f9ff;
+    -fx-border-color: #7dd3fc;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #38bdf8;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #0284c7 #0284c7 transparent;
+    -fx-size: 36px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10 0 10;
+}
+
+.table-row-cell {
+    -fx-background-color: #f0f9ff;
+    -fx-border-color: transparent transparent #bae6fd transparent;
+    -fx-cell-size: 33px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #e0f2fe;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #0284c7;
+}
+
+.table-cell {
+    -fx-text-fill: #0f172a;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10 0 10;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.btn-registrar {
+    -fx-background-color: #0284c7;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-registrar:hover {
+    -fx-background-color: #0369a1;
+}
+
+.btn-modificar {
+    -fx-background-color: #0ea5e9;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-modificar:hover {
+    -fx-background-color: #0284c7;
+}
+
+.btn-eliminar {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-eliminar:hover {
+    -fx-background-color: #dc2626;
+}
