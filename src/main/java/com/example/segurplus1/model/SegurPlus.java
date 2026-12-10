@@ -1,23 +1,54 @@
 package com.example.segurplus1.model;
 
-/**
- * Modelo base para la aplicación SegurPlus.
- */
-public class SegurPlus {
+public abstract class SegurPlus {
 
     private int id;
-    private String nombre;
-    private String descripcion;
-    private double precio;
+    private String codigo;
+    private String nombreTitular;
+    private String estado;
+    private double precioBase;
+    private Integer idSucursal;
+    private String nombreSucursal;
 
-    public SegurPlus() {
+    protected SegurPlus(String codigo, String nombreTitular, String estado,
+                        double precioBase, Integer idSucursal) {
+        setCodigo(codigo);
+        setNombreTitular(nombreTitular);
+        setEstado(estado);
+        setPrecioBase(precioBase);
+        this.idSucursal = idSucursal;
     }
 
-    public SegurPlus(int id, String nombre, String descripcion, double precio) {
-        this.id = id;
-        this.nombre = nombre;
-        this.descripcion = descripcion;
-        this.precio = precio;
+    public abstract String getTipo();
+
+    public double calcularPrecioSuscripcion() {
+        double factorEstado = 1.00;
+        if ("EN_PROCESO".equalsIgnoreCase(estado)) {
+            factorEstado = 1.05;
+        } else if ("REALIZADO".equalsIgnoreCase(estado)) {
+            factorEstado = 1.10;
+        }
+        return precioBase * factorEstado;
+    }
+
+    public static int ordenEstado(String estado) {
+        if (estado == null) {
+            throw new IllegalArgumentException("El estado es obligatorio.");
+        }
+        switch (estado.trim().toUpperCase()) {
+            case "PENDIENTE":
+                return 1;
+            case "EN_PROCESO":
+                return 2;
+            case "REALIZADO":
+                return 3;
+            default:
+                throw new IllegalArgumentException("Estado no válido. Use: PENDIENTE, EN_PROCESO o REALIZADO.");
+        }
+    }
+
+    public static boolean puedeAvanzarEstado(String estadoActual, String estadoNuevo) {
+        return ordenEstado(estadoNuevo) >= ordenEstado(estadoActual);
     }
 
     public int getId() {
@@ -28,37 +59,61 @@ public class SegurPlus {
         this.id = id;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getCodigo() {
+        return codigo;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setCodigo(String codigo) {
+        if (codigo == null || !codigo.trim().matches("^C\\d{1,8}$")) {
+            throw new IllegalArgumentException("El código debe tener formato 'C' seguido de número (ej. C1001).");
+        }
+        this.codigo = codigo.trim().toUpperCase();
     }
 
-    public String getDescripcion() {
-        return descripcion;
+    public String getNombreTitular() {
+        return nombreTitular;
     }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+    public void setNombreTitular(String nombreTitular) {
+        if (nombreTitular == null || nombreTitular.trim().isEmpty()) {
+            throw new IllegalArgumentException("El nombre del cliente es obligatorio.");
+        }
+        this.nombreTitular = nombreTitular.trim();
     }
 
-    public double getPrecio() {
-        return precio;
+    public String getEstado() {
+        return estado;
     }
 
-    public void setPrecio(double precio) {
-        this.precio = precio;
+    public void setEstado(String estado) {
+        ordenEstado(estado);
+        this.estado = estado.trim().toUpperCase();
     }
 
-    @Override
-    public String toString() {
-        return "SegurPlus{" +
-                "id=" + id +
-                ", nombre='" + nombre + '\'' +
-                ", descripcion='" + descripcion + '\'' +
-                ", precio=" + precio +
-                '}';
+    public double getPrecioBase() {
+        return precioBase;
+    }
+
+    public void setPrecioBase(double precioBase) {
+        if (precioBase <= 0) {
+            throw new IllegalArgumentException("El precio base debe ser mayor a 0.");
+        }
+        this.precioBase = precioBase;
+    }
+
+    public Integer getIdSucursal() {
+        return idSucursal;
+    }
+
+    public void setIdSucursal(Integer idSucursal) {
+        this.idSucursal = idSucursal;
+    }
+
+    public String getNombreSucursal() {
+        return nombreSucursal;
+    }
+
+    public void setNombreSucursal(String nombreSucursal) {
+        this.nombreSucursal = nombreSucursal;
     }
 }
