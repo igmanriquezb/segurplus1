@@ -19,9 +19,10 @@ public class GestorSegurPlus {
             if (ignorarCliente != null && actual.getId() == ignorarCliente.getId()) {
                 continue;
             }
-            if (candidato.getIdSucursal() != null
-                    && candidato.getIdSucursal().equals(actual.getIdSucursal())) {
-                clientesSucursal++;
+            if (candidato.getIdSucursal() > 0) {
+                if (candidato.getIdSucursal().equals(actual.getIdSucursal())) {
+                    clientesSucursal++;
+                }
             }
             if (candidato.isSeguroHogarTodo()
                     && actual.isSeguroHogarTodo()
