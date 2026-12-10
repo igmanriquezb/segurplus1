@@ -1,0 +1,81 @@
+
+.root {
+    -fx-background-color: #fefce8;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+.titulo-form {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #713f12;
+}
+
+.subtitulo-form {
+    -fx-font-size: 13px;
+    -fx-text-fill: #a16207;
+}
+
+.scroll-formulario {
+    -fx-background-color: transparent;
+    -fx-background: #fefce8;
+    -fx-border-color: transparent;
+}
+
+.panel-card {
+    -fx-background-color: #fffbeb;
+    -fx-border-color: #fde68a;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+}
+
+.label {
+    -fx-text-fill: #451a03;
+    -fx-font-weight: 600;
+}
+
+.check-box {
+    -fx-text-fill: #451a03;
+    -fx-font-weight: 600;
+}
+
+.text-field, .combo-box {
+    -fx-background-color: #fef9c3;
+    -fx-text-fill: #451a03;
+    -fx-prompt-text-fill: #a16207;
+    -fx-border-color: #facc15;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #fffbeb;
+    -fx-text-fill: #451a03;
+}
+
+.btn-guardar {
+    -fx-background-color: #d97706;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18 8 18;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-guardar:hover {
+    -fx-background-color: #b45309;
+}
+
+.btn-cancelar {
+    -fx-background-color: #78716c;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18 8 18;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-cancelar:hover {
+    -fx-background-color: #57534e;
+}
