@@ -1,5 +1,6 @@
 package com.example.segurplus1;
 
+import com.example.segurplus1.model.HelloApplication;
 import javafx.application.Application;
 
 public class Launcher {
