@@ -1,7 +1,7 @@
 package com.example.segurplus1.dao;
 
-import com.example.segurplus.conexion.ConexionBD;
-import com.example.segurplus.model.Sucursal;
+import com.example.segurplus1.conexion.ConexionBD;
+import com.example.segurplus1.model.Sucursal;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

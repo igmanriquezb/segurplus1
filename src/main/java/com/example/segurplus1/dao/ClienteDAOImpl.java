@@ -1,7 +1,7 @@
 package com.example.segurplus1.dao;
 
-import com.example.segurplus.conexion.ConexionBD;
-import com.example.segurplus.model.Cliente;
+import com.example.segurplus1.conexion.ConexionBD;
+import com.example.segurplus1.model.Cliente;
 
 import java.sql.*;
 import java.util.ArrayList;

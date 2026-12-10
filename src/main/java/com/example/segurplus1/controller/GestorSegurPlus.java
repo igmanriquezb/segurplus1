@@ -1,6 +1,6 @@
 package com.example.segurplus1.controller;
 
-import com.example.segurplus.model.Cliente;
+import com.example.segurplus1.model.Cliente;
 import java.util.ArrayList;
 import java.util.List;
 
