@@ -10,8 +10,8 @@ import java.io.IOException;
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("main-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 720, 460);
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/com/example/segurplus1/hello-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
         stage.setTitle("SegurPlus");
         stage.setScene(scene);
         stage.show();
